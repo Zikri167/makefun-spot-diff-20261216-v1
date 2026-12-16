@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Clockwork Observatory — Spot the Difference</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="observatory">
+  <header id="masthead">
+    <div id="title-block">
+      <h1>The Clockwork Observatory</h1>
+      <p id="level-place">A spot-the-difference hunt in the old clock tower</p>
+    </div>
+    <div id="counter-card" aria-live="polite">
+      <div id="counter-main">0 of 7 found</div>
+      <div id="counter-left">7 left to find</div>
+      <div id="found-pips" aria-hidden="true"></div>
+    </div>
+    <div id="stats-card">
+      <div class="stat"><span class="stat-label">Time</span><span id="stat-time">0:00</span></div>
+      <div class="stat"><span class="stat-label">Score</span><span id="stat-score">0</span></div>
+      <div class="stat"><span class="stat-label">Streak</span><span id="stat-streak">x0</span></div>
+    </div>
+  </header>
+
+  <section id="toolbar">
+    <div id="level-title">Level 1 · Rooftop at Dusk</div>
+    <div id="tool-buttons">
+      <button id="btn-hint" type="button">Hint · 3</button>
+      <button id="btn-zoom" type="button" aria-pressed="false">Magnifier</button>
+      <button id="btn-pause" type="button">Pause</button>
+      <button id="btn-restart" type="button">Restart</button>
+      <button id="btn-levels" type="button">Levels</button>
+      <button id="btn-sound" type="button" aria-pressed="true">Sound on</button>
+    </div>
+  </section>
+
+  <section id="panels">
+    <figure class="panel-wrap" id="wrap-left">
+      <figcaption><span class="panel-tag">Original</span><span class="panel-hint">click a difference</span></figcaption>
+      <div class="panel-stage" id="stage-left">
+        <canvas id="panel-left" width="560" height="400"></canvas>
+        <div class="reticle" id="reticle-left" hidden></div>
+      </div>
+    </figure>
+    <figure class="panel-wrap" id="wrap-right">
+      <figcaption><span class="panel-tag altered">Altered</span><span class="panel-hint">seven things changed</span></figcaption>
+      <div class="panel-stage" id="stage-right">
+        <canvas id="panel-right" width="560" height="400"></canvas>
+        <div class="reticle" id="reticle-right" hidden></div>
+      </div>
+    </figure>
+    <div id="magnifier" hidden><canvas id="magnifier-canvas" width="190" height="190"></canvas></div>
+  </section>
+
+  <footer id="message-bar">
+    <p id="message">Study both panels. Click a difference on either one.</p>
+    <p id="keys-help">Mouse, or arrow keys + Enter · Tab switches panel · H hint · Z magnifier · P pause</p>
+  </footer>
+
+  <div id="overlay" hidden>
+    <div id="overlay-card">
+      <h2 id="overlay-title">Levels</h2>
+      <p id="overlay-text"></p>
+      <div id="overlay-body"></div>
+      <div id="overlay-actions"></div>
+    </div>
+  </div>
+</main>
+<script type="module" src="src/observatory-app.mjs"></script>
+</body>
+</html>
